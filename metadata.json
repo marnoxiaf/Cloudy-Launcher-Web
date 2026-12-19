@@ -1,0 +1,6 @@
+{
+  "name": "Cloudy Launcher",
+  "description": "Landing page oficial para descargar Cloudy Launcher, un launcher de Roblox ligero, limpio y optimizado para Windows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
