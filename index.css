@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-sky-night-950: #040914;
+  --color-sky-night-900: #071224;
+  --color-sky-night-850: #0b1b33;
+  --color-sky-night-800: #102442;
+  --color-sky-night-700: #183259;
+  --color-cloudy-sky: #38bdf8;
+  --color-cloudy-sky-deep: #0ea5e9;
+}
+
+@layer base {
+  html {
+    background-color: #050c19;
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes cloud-drift-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(28px, -6px, 0);
+  }
+}
+
+@keyframes cloud-drift-reverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(-24px, 8px, 0);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloud-drift-slow 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-cloud-reverse {
+  animation: cloud-drift-reverse 32s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cloud-slow,
+  .animate-cloud-reverse {
+    animation: none;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.sky-backdrop {
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(18, 49, 92, 0.55) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 35%, rgba(14, 165, 233, 0.08) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 10% 72%, rgba(28, 72, 130, 0.28) 0%, transparent 70%),
+    linear-gradient(180deg, #040914 0%, #071326 42%, #091a32 76%, #050d1c 100%);
+}
+
+.glass-panel {
+  background-color: rgba(10, 23, 41, 0.88);
+  border: 1px solid rgba(148, 179, 214, 0.14);
+}
+
+.glass-panel-hover {
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-panel-hover:hover {
+  background-color: rgba(15, 32, 56, 0.94);
+  border-color: rgba(56, 189, 248, 0.34);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
